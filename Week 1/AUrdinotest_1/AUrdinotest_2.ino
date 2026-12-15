@@ -5,7 +5,7 @@ const int ENB = 6;
 const int IN3 = 11;
 const int IN4 = 12;
 
-const int threshold = 500; // Update this to your tested threshold
+const int threshold = 500; // Update to your tested threshold
 
 void setup() {
   Serial.begin(9600);
@@ -18,7 +18,7 @@ void setup() {
 }
 
 void loop() {
-  // Read sensors
+  // 1. Read and print sensors
   int left = analogRead(A0);
   int center = analogRead(A1);
   int right = analogRead(A2);
@@ -30,13 +30,19 @@ void loop() {
   Serial.print("R: "); 
   Serial.println(right > threshold ? "1 " : "0 ");
 
-  // Test motors: Spin forward
+  // 2. Spin Forward
   analogWrite(ENA, 150);
   analogWrite(ENB, 150);
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
+  delay(1000);
 
-  delay(500);
+  // 3. Spin Backward
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  delay(1000);
 }
